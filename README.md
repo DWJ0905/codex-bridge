@@ -1,5 +1,7 @@
 # Codex Bridge
 
+[中文文档](README.zh-CN.md) · [MIT License](LICENSE)
+
 A local MCP bridge for delegating execution to Codex CLI, with a read-only activity dashboard, session continuation and compact objective reports.
 
 ## Quick start
