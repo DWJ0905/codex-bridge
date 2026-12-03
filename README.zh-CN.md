@@ -31,16 +31,35 @@ flowchart LR
 
 上层客户端负责规划和审核，Codex 负责实际执行。桥接负责会话绑定、任务转发、结果整理和日志记录。通过稳定的 `owner` 会话标识可续接同一个 Codex 会话，无需每次传输完整历史。
 
+## 安装前置条件
+
+安装桥接之前，请先完成以下准备：
+
+| 所需环境 | 安装与验证 |
+| --- | --- |
+| Antigravity 桌面版 | 从 [Google Antigravity](https://antigravity.google/) 安装，并登录 Google 账号。确认正常对话可用。 |
+| Python 3.11+ | 安装 Python 并确保终端可运行 `python --version`。无需额外安装第三方 Python 库。 |
+| Node.js 与 npm | 通过 npm 安装 Codex CLI 时需要。使用 `node --version`、`npm --version` 检查。 |
+| Codex CLI | 尚未安装时执行 `npm install -g @openai/codex`，随后运行 `codex --version`。 |
+| Codex 登录 | 执行 `codex login` 完成 ChatGPT 登录（或配置所用的 API 认证方式），然后使用 `codex login status` 确认登录状态。需要可用的 Codex 账号及额度。 |
+| Git（可选） | 用于克隆仓库。也可以直接下载、解压源码 ZIP。 |
+
+桥接使用 Codex CLI 已保存的登录状态，无需再把 API 密钥填入桥接配置。Antigravity 与 Codex 需要分别能够访问各自的模型服务。
+
 ## 快速开始
 
-需要 Python 3.11 或更新版本，以及已安装并登录的 Codex CLI。
+克隆仓库（也可以直接下载并解压源码），在项目目录执行：
 
 ```sh
+git clone https://github.com/DWJ0905/codex-bridge.git
+cd codex-bridge
 python setup.py
 python bridge.py --config config.json --daemon
 ```
 
-将生成的 `mcp_config.json` 中的 `codex_bridge` 条目合并到 MCP 客户端的配置中。保留后台服务运行，在浏览器打开 <http://127.0.0.1:8765/> 查看控制台。
+将生成的 `mcp_config.json` 中的 `codex_bridge` 条目合并到 Antigravity 的 MCP 配置中，保留原有条目。保留后台服务运行，重新启动 Antigravity 以加载配置，并在浏览器打开 <http://127.0.0.1:8765/> 查看控制台。
+
+首次测试可以在 Antigravity 中发送“使用 Codex Bridge 让 Codex 仅回复 bridge-ok”，检查控制台是否出现任务和返回结果。若无法连接，请确认桥接后台正在运行、两个客户端均已登录，以及生成配置中的可执行文件与脚本路径正确。
 
 安装脚本支持 `--project` 指定默认工作目录、`--codex` 指定 Codex 可执行文件路径，以及 `--port` 指定监控端口。生成的本地配置默认采用只读权限和按需加载工具。
 
