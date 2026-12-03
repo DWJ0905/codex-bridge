@@ -1,0 +1,9 @@
+{
+  "suggestedPrompts": [
+    "使用 Codex Bridge 让 Codex 仅回复 bridge-ok，然后查询结果。"
+  ],
+  "version": "1.0.0",
+  "name": "codex-bridge",
+  "description": "本地 Codex 执行桥接：下发任务、查看反馈、继续与取消。",
+  "displayName": "Codex Bridge"
+}
