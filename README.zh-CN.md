@@ -15,6 +15,20 @@ flowchart LR
     B --> D[本地监控控制台]
 ```
 
+## 多 Agent 接入架构
+
+```mermaid
+flowchart LR
+    A[Antigravity] --> M[Codex Bridge]
+    B[Claude Code] --> M
+    C[Cursor] --> M
+    D[自定义 Agent] --> M
+    M <--> E[Codex CLI]
+    M --> F[本地监控控制台]
+```
+
+目前已实际验证 Antigravity 接入。其他 MCP 客户端属于潜在接入方式，仍需进行兼容性测试。
+
 上层客户端负责规划和审核，Codex 负责实际执行。桥接负责会话绑定、任务转发、结果整理和日志记录。通过稳定的 `owner` 会话标识可续接同一个 Codex 会话，无需每次传输完整历史。
 
 ## 快速开始

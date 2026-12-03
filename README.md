@@ -4,6 +4,20 @@
 
 A local MCP bridge for delegating execution to Codex CLI, with a read-only activity dashboard, session continuation and compact objective reports.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Antigravity] --> M[Codex Bridge]
+    B[Claude Code] --> M
+    C[Cursor] --> M
+    D[Custom Agent] --> M
+    M <--> E[Codex CLI]
+    M --> F[Local Activity Dashboard]
+```
+
+Antigravity integration has been tested. Other MCP clients are potential integrations and require compatibility testing.
+
 ## Quick start
 
 Requirements: Python 3.11+, Codex CLI installed and authenticated. Run:
