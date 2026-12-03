@@ -2,21 +2,21 @@
 
 [中文文档](README.zh-CN.md) · [MIT License](LICENSE)
 
-A local MCP bridge for delegating execution to Codex CLI, with a read-only activity dashboard, session continuation and compact objective reports.
+A local MCP bridge for delegating execution from Antigravity to Codex CLI, with a read-only activity dashboard, session continuation and compact objective reports. Its MCP core is designed for future client integrations.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[Antigravity] --> M[Codex Bridge]
-    B[Claude Code] --> M
-    C[Cursor] --> M
-    D[Custom Agent] --> M
+    A[Antigravity — tested] --> M[Codex Bridge]
+    B[Claude Code — planned] -.-> M
+    C[Cursor — planned] -.-> M
+    D[Custom Agent — planned] -.-> M
     M <--> E[Codex CLI]
     M --> F[Local Activity Dashboard]
 ```
 
-Antigravity integration has been tested. Other MCP clients are potential integrations and require compatibility testing.
+**Current support:** Antigravity is the only integrated and tested client. Conversation identifiers, name and archive synchronization, and dashboard client labels are currently Antigravity-specific. Claude Code, Cursor, and custom agents are potential integrations; they are not yet supported or verified.
 
 ## Quick start
 

@@ -2,13 +2,13 @@
 
 [English](README.md) · [MIT License](LICENSE)
 
-一个运行在本机的 MCP 桥接服务，让 Antigravity 等 MCP 客户端将执行任务委派给 Codex CLI，并通过浏览器查看任务状态、会话历史、原始执行事件及 Codex Token 用量。
+一个运行在本机的 MCP 桥接服务，让 Antigravity 将执行任务委派给 Codex CLI，并通过浏览器查看任务状态、会话历史、原始执行事件及 Codex Token 用量。MCP 核心面向未来的其他客户端接入设计。
 
 ## 工作方式
 
 ```mermaid
 flowchart LR
-    A[Antigravity / MCP 客户端] -->|任务指令| B[Codex Bridge]
+    A[Antigravity] -->|任务指令| B[Codex Bridge]
     B -->|执行或续接| C[Codex CLI]
     C -->|执行结果| B
     B -->|精简反馈| A
@@ -19,15 +19,15 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A[Antigravity] --> M[Codex Bridge]
-    B[Claude Code] --> M
-    C[Cursor] --> M
-    D[自定义 Agent] --> M
+    A[Antigravity · 已验证] --> M[Codex Bridge]
+    B[Claude Code · 待接入] -.-> M
+    C[Cursor · 待接入] -.-> M
+    D[自定义 Agent · 待接入] -.-> M
     M <--> E[Codex CLI]
     M --> F[本地监控控制台]
 ```
 
-目前已实际验证 Antigravity 接入。其他 MCP 客户端属于潜在接入方式，仍需进行兼容性测试。
+**当前支持范围：** Antigravity 是唯一已接入并验证的客户端。目前会话标识、名称同步、归档同步以及前端客户端名称均针对 Antigravity。Claude Code、Cursor 和自定义 Agent 属于潜在扩展方向，尚未正式支持或验证。
 
 上层客户端负责规划和审核，Codex 负责实际执行。桥接负责会话绑定、任务转发、结果整理和日志记录。通过稳定的 `owner` 会话标识可续接同一个 Codex 会话，无需每次传输完整历史。
 
